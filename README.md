@@ -60,6 +60,10 @@ Which areas in AMAC underlay  200m of a watercourse?.
  - [pixel_coords.py](https://github.com/JoyceNomigo/geodev-lab-project/blob/63aee5e5f4e01b0c1cc465a092ff7c07b789b16c/month-03/week-12/pixel_coords.py)
  - [read_values.py](https://github.com/JoyceNomigo/geodev-lab-project/blob/63aee5e5f4e01b0c1cc465a092ff7c07b789b16c/month-03/week-12/read_values.py)
  - [sample_pionts.py](https://github.com/JoyceNomigo/geodev-lab-project/blob/63aee5e5f4e01b0c1cc465a092ff7c07b789b16c/month-03/week-12/sample_pionts.py)
+ - [batch_convert.py](https://github.com/JoyceNomigo/geodev-lab-project/blob/0c708f4aab26f7d6277c0c1da5bfa1ed30c5878a/month-03/week-13/batch_convert.py)
+ - [batch_run.log](https://github.com/JoyceNomigo/geodev-lab-project/blob/0c708f4aab26f7d6277c0c1da5bfa1ed30c5878a/month-03/week-13/batch_run.log)
+ - [batch_summary.csv](https://github.com/JoyceNomigo/geodev-lab-project/blob/0c708f4aab26f7d6277c0c1da5bfa1ed30c5878a/month-03/week-13/batch_summary.csv)
+ - [paths_demo.py](https://github.com/JoyceNomigo/geodev-lab-project/blob/0c708f4aab26f7d6277c0c1da5bfa1ed30c5878a/month-03/week-13/paths_demo.py)
  
 
 
@@ -83,6 +87,7 @@ Which areas in AMAC underlay  200m of a watercourse?.
 - [x] Week 11: CRS and spatial operations. Reprojected to EPSG:
 32631 and measured 58.6km2.
 - [x] Week 12: Rasters. Computed NDVI for 75,915km2 and summarised it per ward.
+- [x] Week 13: Batch processing. batch_convert.py converts each facility CSV in a folder into a projected GeoPackage of points and logs each run.
       
 
 
