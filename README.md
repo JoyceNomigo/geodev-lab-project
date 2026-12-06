@@ -88,7 +88,9 @@ Which areas in AMAC underlay  200m of a watercourse?.
 32631 and measured 58.6km2.
 - [x] Week 12: Rasters. Computed NDVI for 75,915km2 and summarised it per ward.
 - [x] Week 13: Batch processing. batch_convert.py converts each facility CSV in a folder into a projected GeoPackage of points and logs each run.
-- [x] Week 14: Pipeline. One command builds 200 m settlement-waterway exposure indicators for AMAC.
+- [x] [Week 14: Pipeline](month-03/week-14/README.md). One command builds
+  200 m settlement-waterway exposure indicators for AMAC with
+  [`pipeline.py`](month-03/week-14/pipeline.py).
 
 ### Month 3 reflection
 

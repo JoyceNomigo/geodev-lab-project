@@ -15,7 +15,8 @@ overall and by settlement type.
 1. Clone the repository and run `uv sync` to install the environment.
 2. Ensure the two inputs listed below are present under
    `month-03/week-14/data/`.
-3. From the repository root: `uv run month-03/week-14/pipeline.py`
+3. From the repository root, run `uv run month-03/week-14/pipeline.py`
+   ([pipeline.py](week-14/pipeline.py)).
 
 ## Inputs
 | File | Source | Notes |
@@ -28,11 +29,11 @@ See [Data_Notes.md](../Data_Notes.md) for source details.
 ## Outputs
 | File | What it holds |
 |---|---|
-| `week-14/outputs/settlement_exposure.gpkg` | Layer `settlement_exposure`; all settlement polygons with a `within_200m` flag. |
-| `week-14/outputs/settlement_exposure.csv` | Non-spatial settlement attributes and exposure flags. |
-| `week-14/outputs/exposure_summary.csv` | Overall and settlement-type counts and percentages. |
-| `week-14/outputs/settlement_exposure_map.png` | Map of settlement polygons, the 200 m buffer, and waterways. |
-| `week-14/outputs/pipeline.log` | Pipeline log with input counts and analysis results. |
+| [settlement_exposure.gpkg](week-14/outputs/settlement_exposure.gpkg) | Layer `settlement_exposure`; all settlement polygons with a `within_200m` flag. |
+| [settlement_exposure.csv](week-14/outputs/settlement_exposure.csv) | Non-spatial settlement attributes and exposure flags. |
+| [exposure_summary.csv](week-14/outputs/exposure_summary.csv) | Overall and settlement-type counts and percentages. |
+| [settlement_exposure_map.png](week-14/outputs/settlement_exposure_map.png) | Map of settlement polygons, the 200 m buffer, and waterways. |
+| [pipeline.log](week-14/outputs/pipeline.log) | Pipeline log with input counts and analysis results. |
 
 ## Findings
 The pipeline loaded 23,086 settlement polygons and 515 waterways. It classified
