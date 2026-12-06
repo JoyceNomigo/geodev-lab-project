@@ -15,19 +15,14 @@ from matplotlib.patches import Patch
 import ward_tools as wt
 
 # ---------- settings: the only part you edit for your own project ----------
-DATA_DIR = (
-    Path(__file__).resolve().parents[1]
-    / "week-10"
-    / "My_month1_Data"
-    / "processed"
-)
+DATA_DIR = Path(__file__).resolve().parent / "data"
 SETTLEMENTS = DATA_DIR / "SETTLEMENTS _IN_AMAC.gpkg"
 SETTLEMENTS_LAYER = "SETTLEMENTS _IN_AMAC"
 WATERWAYS = DATA_DIR / "Waterway.gpkg"
 WATERWAYS_LAYER = "Waterway"
 WORKING_CRS = "EPSG:32632"
 BUFFER_M = 200
-OUT_DIR = Path(__file__).resolve().parent / "outputs" / "month1"
+OUT_DIR = Path(__file__).resolve().parent / "outputs"
 # ---------------------------------------------------------------------------
 
 OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -35,7 +30,7 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s %(levelname)s %(message)s",
     handlers=[
-        logging.FileHandler(OUT_DIR / "month1_pipeline.log", mode="w"),
+        logging.FileHandler(OUT_DIR / "pipeline.log", mode="w"),
         logging.StreamHandler(),
     ],
 )

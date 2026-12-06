@@ -14,23 +14,25 @@ overall and by settlement type.
 ## How to run it
 1. Clone the repository and run `uv sync` to install the environment.
 2. Ensure the two inputs listed below are present under
-   `month-03/week-10/My_month1_Data/processed/`.
+   `month-03/week-14/data/`.
 3. From the repository root: `uv run month-03/week-14/pipeline.py`
 
 ## Inputs
 | File | Source | Notes |
 |---|---|---|
-| [SETTLEMENTS _IN_AMAC.gpkg](week-10/My_month1_Data/processed/SETTLEMENTS%20_IN_AMAC.gpkg) | GRID3 Settlement Extents, clipped to AMAC | Layer `SETTLEMENTS _IN_AMAC`; 23,086 settlement polygons. |
-| [Waterway.gpkg](week-10/My_month1_Data/processed/Waterway.gpkg) | QuickOSM / OpenStreetMap | Layer `Waterway`; 515 waterway lines. |
+| [SETTLEMENTS _IN_AMAC.gpkg](week-14/data/SETTLEMENTS%20_IN_AMAC.gpkg) | GRID3 Settlement Extents, clipped to AMAC | Layer `SETTLEMENTS _IN_AMAC`; 23,086 settlement polygons. |
+| [Waterway.gpkg](week-14/data/Waterway.gpkg) | QuickOSM / OpenStreetMap | Layer `Waterway`; 515 waterway lines. |
+
+See [Data_Notes.md](../Data_Notes.md) for source details.
 
 ## Outputs
 | File | What it holds |
 |---|---|
-| `week-14/outputs/month1/settlement_exposure.gpkg` | Layer `settlement_exposure`; all settlement polygons with a `within_200m` flag. |
-| `week-14/outputs/month1/settlement_exposure.csv` | Non-spatial settlement attributes and exposure flags. |
-| `week-14/outputs/month1/exposure_summary.csv` | Overall and settlement-type counts and percentages. |
-| `week-14/outputs/month1/settlement_exposure_map.png` | Map of settlement polygons, the 200 m buffer, and waterways. |
-| `week-14/outputs/month1/month1_pipeline.log` | Pipeline log with input counts and analysis results. |
+| `week-14/outputs/settlement_exposure.gpkg` | Layer `settlement_exposure`; all settlement polygons with a `within_200m` flag. |
+| `week-14/outputs/settlement_exposure.csv` | Non-spatial settlement attributes and exposure flags. |
+| `week-14/outputs/exposure_summary.csv` | Overall and settlement-type counts and percentages. |
+| `week-14/outputs/settlement_exposure_map.png` | Map of settlement polygons, the 200 m buffer, and waterways. |
+| `week-14/outputs/pipeline.log` | Pipeline log with input counts and analysis results. |
 
 ## Findings
 The pipeline loaded 23,086 settlement polygons and 515 waterways. It classified

@@ -88,10 +88,18 @@ Which areas in AMAC underlay  200m of a watercourse?.
 32631 and measured 58.6km2.
 - [x] Week 12: Rasters. Computed NDVI for 75,915km2 and summarised it per ward.
 - [x] Week 13: Batch processing. batch_convert.py converts each facility CSV in a folder into a projected GeoPackage of points and logs each run.
-      
+- [x] Week 14: Pipeline. One command builds 200 m settlement-waterway exposure indicators for AMAC.
 
+### Month 3 reflection
 
-Suggested commit message: Week 11: reprojec
+The Week 14 pipeline automates the Month 1 AMAC proximity analysis from the
+settlement and waterway layers. It classifies 4,670 of 23,086 settlement
+polygons (20.23%) as intersecting a 200 m waterway buffer and exports a spatial
+dataset, summary tables, and map. This measures proximity, not flooding; a
+complete AMAC ward-boundary layer is still needed for ward outlines and
+ward-level percentages.
+
+Suggested commit message: Month 3: analysis pipeline for AMAC
 ---
 
 Joyce Nomigo · GeoDev Lab Africa
