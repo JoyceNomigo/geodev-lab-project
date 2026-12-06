@@ -1,58 +1,51 @@
 # Month 3: Geospatial Python and automation
 
 ## The question
-Which wards in Ibadan North are farthest from a health facility, and how many
-people live in those wards? The analysis also shows how much of each ward lies
-outside a 2 km radius of the mapped facilities.
+Which AMAC settlement areas intersect a 200 m buffer around a mapped waterway?
+The analysis counts exposed settlement polygons overall and by settlement type.
 
 ## What the pipeline does
-The five stages load the ward, facility, population, and raster data; reproject
-and repair the vector geometries; calculate ward indicators; check facility
-counts and buffer percentages; and export the results. Indicators include ward
-area, facilities within each ward, distance from each ward centroid to the
-nearest facility, the share of ward area beyond 2 km of all facilities, mean
-elevation, mean NDVI, and 2024 population.
+The five stages load the AMAC settlement polygons and waterway lines; reproject
+and repair their geometries; create and dissolve 200 m buffers, classify the
+settlements, and summarize the results; validate the exposure flags; and export
+the outputs. The summary includes total and within-buffer counts and percentages
+overall and by settlement type.
 
 ## How to run it
 1. Clone the repository and run `uv sync` to install the environment.
-2. Ensure the five inputs listed below are present under `month-03/week-10/data/`.
+2. Ensure the two inputs listed below are present under
+   `month-03/week-10/My_month1_Data/processed/`.
 3. From the repository root: `uv run month-03/week-14/pipeline.py`
 
 ## Inputs
 | File | Source | Notes |
 |---|---|---|
-| [wards.gpkg](week-10/data/processed/wards.gpkg) | In-repository Week 10 data | GeoPackage layer `wards`; 12 ward polygons. |
-| [health_facilities.csv](week-10/data/raw/health_facilities.csv) | In-repository Week 10 data | 41 facility records with names, types, latitude, and longitude. |
-| [ward_population.csv](week-10/data/raw/ward_population.csv) | In-repository Week 10 data | 2024 population values keyed by ward name; all 12 names matched in this run. |
-| [dem.tif](week-10/data/raw/dem.tif) | In-repository Week 10 data | Elevation raster used to calculate mean elevation per ward. |
-| [ndvi.tif](week-10/data/processed/ndvi.tif) | Derived Week 10 project data | NDVI raster used to calculate mean NDVI per ward. |
-
-The repository does not record the upstream sources for the facility and
-population tables or the raster products.
+| [SETTLEMENTS _IN_AMAC.gpkg](week-10/My_month1_Data/processed/SETTLEMENTS%20_IN_AMAC.gpkg) | GRID3 Settlement Extents, clipped to AMAC | Layer `SETTLEMENTS _IN_AMAC`; 23,086 settlement polygons. |
+| [Waterway.gpkg](week-10/My_month1_Data/processed/Waterway.gpkg) | QuickOSM / OpenStreetMap | Layer `Waterway`; 515 waterway lines. |
 
 ## Outputs
 | File | What it holds |
 |---|---|
-| [ward_indicators.gpkg](week-14/outputs/ward_indicators.gpkg) | Spatial output, layer `ward_indicators`, with ward geometries and all indicators. |
-| [ward_indicators.csv](week-14/outputs/ward_indicators.csv) | Non-spatial table of ward attributes and indicators. |
-| [facility_reach_map.png](week-14/outputs/facility_reach_map.png) | Choropleth of the ward area beyond 2 km of facilities, with facility locations. |
-| [pipeline.log](week-14/outputs/pipeline.log) | Run log with stage counts, checks, and output location. |
+| `week-14/outputs/month1/settlement_exposure.gpkg` | Layer `settlement_exposure`; all settlement polygons with a `within_200m` flag. |
+| `week-14/outputs/month1/settlement_exposure.csv` | Non-spatial settlement attributes and exposure flags. |
+| `week-14/outputs/month1/exposure_summary.csv` | Overall and settlement-type counts and percentages. |
+| `week-14/outputs/month1/settlement_exposure_map.png` | Map of settlement polygons, the 200 m buffer, and waterways. |
+| `week-14/outputs/month1/month1_pipeline.log` | Pipeline log with input counts and analysis results. |
 
 ## Findings
-The run covered 12 wards and counted all 41 facility points; all 12 population
-records matched, totaling 385,800 people. Five wards had no facility point
-within their boundaries. Agbowo and Samonda had the greatest centroid-to-facility
-distances, 3.87 km and 3.53 km, and both had 100% of their area outside the
-2 km facility buffers; their recorded populations are 52,300 and 41,200.
+The pipeline loaded 23,086 settlement polygons and 515 waterways. It classified
+4,670 settlements (20.23%) as intersecting a 200 m waterway buffer, using the
+polygon footprints rather than settlement centroids.
 
 ## Limitations
-Distances are straight-line measurements from ward centroids, and the 2 km
-coverage uses circular buffers; neither represents travel time, road access,
-facility capacity, or service quality. A facility count within a ward does not
-measure access for every resident, and ward-level raster means hide variation
-within each ward. The input source files do not document upstream provenance.
-Each input ward polygon measures 4.88 km², so verify the boundaries before
-relying on area comparisons.
+The current inputs do not include complete ward boundaries or population data,
+so the pipeline cannot calculate exposure percentages by ward or estimate
+residents affected. The result uses geometric intersection: any part of a
+settlement polygon touching the buffer counts as within 200 m. This differs
+slightly from the earlier Month 1 summary's 4,654 result, so treat the counts
+as method-dependent. Proximity does not mean flooding; the analysis does not
+account for water levels, terrain, drainage, or flood history. Incomplete
+settlement and OpenStreetMap waterway coverage can also understate exposure.
 
 ## Weekly work
 - [Week 10](week-10/) GeoPandas

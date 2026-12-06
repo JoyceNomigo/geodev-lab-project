@@ -36,6 +36,22 @@ def prepare(layer, crs):
     layer["geometry"] = layer.make_valid()
     return layer
 
+def classify_within_buffer(features, lines, distance_m, output_column):
+    """Flag polygon features intersecting the dissolved buffer around lines."""
+    if features.crs is None or lines.crs is None:
+        raise ValueError("Both input layers must have a coordinate reference system")
+    if features.crs != lines.crs:
+        raise ValueError("Both input layers must use the same coordinate system")
+    if not features.crs.is_projected:
+        raise ValueError("Buffer distances require a projected coordinate system")
+    if distance_m <= 0:
+        raise ValueError("Buffer distance must be greater than zero")
+
+    service_area = lines.geometry.buffer(distance_m).union_all()
+    features = features.copy()
+    features[output_column] = features.geometry.intersects(service_area)
+    return features, service_area
+
 def count_points(polygons, points, id_col, out_col):
     """Add a column counting the points inside each polygon, zeros included."""
     joined = gpd.sjoin(

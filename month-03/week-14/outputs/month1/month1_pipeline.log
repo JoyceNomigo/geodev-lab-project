@@ -1,0 +1,6 @@
+2026-12-06 21:13:12,867 INFO Loaded 23086 settlements and 515 waterways
+2026-12-06 21:13:12,982 INFO Prepared both layers in EPSG:32632
+2026-12-06 21:13:18,355 INFO 4670 of 23086 settlements (20.23%) intersect the 200 m waterway buffer
+2026-12-06 21:13:18,360 WARNING No ward-boundary layer is available for all settlements; ward-level exposure percentages are not calculated
+2026-12-06 21:13:21,977 INFO Wrote Month 1 outputs to C:\Users\DELL\Documents\geodev-lab-project\month-03\week-14\outputs\month1
+2026-12-06 21:13:21,978 INFO Pipeline finished in 9.5 seconds
