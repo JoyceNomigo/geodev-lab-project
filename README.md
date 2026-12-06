@@ -64,6 +64,7 @@ Which areas in AMAC underlay  200m of a watercourse?.
  - [batch_run.log](https://github.com/JoyceNomigo/geodev-lab-project/blob/0c708f4aab26f7d6277c0c1da5bfa1ed30c5878a/month-03/week-13/batch_run.log)
  - [batch_summary.csv](https://github.com/JoyceNomigo/geodev-lab-project/blob/0c708f4aab26f7d6277c0c1da5bfa1ed30c5878a/month-03/week-13/batch_summary.csv)
  - [paths_demo.py](https://github.com/JoyceNomigo/geodev-lab-project/blob/0c708f4aab26f7d6277c0c1da5bfa1ed30c5878a/month-03/week-13/paths_demo.py)
+ - [month-3](https://github.com/JoyceNomigo/geodev-lab-project/tree/e077616d7204c35d8212912f523760ca3aa6a952/month-03)
  
 
 
@@ -90,7 +91,7 @@ Which areas in AMAC underlay  200m of a watercourse?.
 - [x] Week 13: Batch processing. batch_convert.py converts each facility CSV in a folder into a projected GeoPackage of points and logs each run.
 - [x] [Week 14: Pipeline](month-03/week-14/README.md). One command builds
   200 m settlement-waterway exposure indicators for AMAC with
-  [`pipeline.py`](month-03/week-14/pipeline.py).
+  [pipeline.py](month-03/week-14/pipeline.py).
 
 ### Month 3 reflection
 
